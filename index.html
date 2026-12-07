@@ -128,9 +128,9 @@ animation:fadeIn 1s ease 1.5s forwards;
 @keyframes fadeIn{to{opacity:1;}}
 /* ── THOUGHT STRIP ── */
 .strip{padding:.85rem 3rem;border-top:1px solid rgba(0,0,0,.09);border-bottom:1px solid rgba(0,0,0,.09);display:flex;align-items:center;gap:1.2rem;overflow:hidden;}
-.strip-lbl{font-size:.55rem;letter-spacing:.14em;text-transform:lowercase;color:var(--grey);white-space:nowrap;}
+.strip-lbl{font-family:'Poppins',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);white-space:nowrap;}
 .strip-dot{width:4px;height:4px;background:var(--acc);border-radius:50%;flex-shrink:0;}
-.strip-txt{font-family:'Mansalva',cursive;font-size:.95rem;color:var(--black);transition:opacity .5s,transform .5s;}
+.strip-txt{font-family:'Mansalva',cursive;font-size:1.25rem;color:var(--black);transition:opacity .5s,transform .5s;}
 .strip-txt.hide{opacity:0;transform:translateY(5px);}
 .strip-txt.typing::after{content:'';display:inline-block;width:2px;height:1em;background:var(--acc);margin-left:3px;vertical-align:-2px;animation:caret .7s steps(1) infinite;}
 @keyframes caret{50%{opacity:0;}}
@@ -309,6 +309,10 @@ transition:transform 1.1s cubic-bezier(.16,1,.3,1);
 .work-cap-title{transition:color .3s;}
 .work-card:hover .work-cap-title{color:var(--acc);}
 .work-card:focus-visible{outline:2px solid var(--acc);outline-offset:6px;}
+/* hover-swap cover: still image at rest; a film or second image (.swap-in) fades in over it on hover, no zoom */
+.hover-swap .swap-in{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;}
+.work-card:hover .hover-swap .swap-in,.work-card:focus-visible .hover-swap .swap-in,.hover-swap.playing .swap-in{opacity:1;}
+.work-card:hover .hover-swap img,.work-card:hover .hover-swap video,.work-card:focus-visible .hover-swap img,.work-card:focus-visible .hover-swap video{transform:none!important;}
 .work-cap{
 margin-top:.7rem;
 }
@@ -374,6 +378,10 @@ line-height:1.35;
 .adj-grid{display:none;padding-top:2.6rem!important;}
 #adjacent.open .adj-grid{display:grid;}
 .adj-grid .work-card{grid-column:span 2;}
+.adj-grid .work-frame img{aspect-ratio:1/1;}
+/* a cover shown whole (never cropped), sitting on the artwork's own paper colour */
+.work-frame.fit-whole{background:#E1DCD9;}
+.work-frame.fit-whole img{object-fit:contain;background:#E1DCD9;}
 #adjacent.open .adj-grid .work-card{animation:dealIn .7s cubic-bezier(.16,1,.3,1) both;}
 #adjacent.open .adj-grid .work-card:nth-child(2){animation-delay:.07s;}
 #adjacent.open .adj-grid .work-card:nth-child(3){animation-delay:.14s;}
@@ -694,7 +702,7 @@ body{cursor:auto;}
 </div>
 <h1 class="hero-name" id="heroName">Nupur<br>Jain</h1>
 <p class="hero-ethos" id="heroEthos"></p>
-<p class="hero-descriptor">narrative-led designer</p>
+<p class="hero-descriptor">creative maker, thinker, and collector of things</p>
 </section>
 
 <!-- SELECTED WORKS: design work, directly under the name -->
@@ -708,19 +716,19 @@ body{cursor:auto;}
 
 <div class="work-grid deal" id="mainGrid">
 <div class="work-card" data-id="unnoticed" tabindex="0" role="button" aria-label="Open The Unnoticed Patterns">
-<div class="work-frame"><img src="unnoticed_poster_mockup.jpg" alt="The Unnoticed Patterns" loading="lazy"></div>
+<div class="work-frame hover-swap"><img src="unnoticed_poster_mockup.jpg" alt="The Unnoticed Patterns" loading="lazy"><video class="hover-play swap-in" src="unnoticed_card_motion.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
 <div class="work-cap"><span class="work-cap-title">The Unnoticed Patterns</span><div class="work-cap-sub">International Collaboration · Moving Image / Editorial · 2026</div></div>
 </div>
 <div class="work-card" data-id="for-when" tabindex="0" role="button" aria-label="Open For When">
-<div class="work-frame"><img src="for_when_deck_of_images_thumbnail.jpg" alt="For When" loading="lazy"></div>
+<div class="work-frame hover-swap"><img src="for_when_deck_of_images_thumbnail.jpg" alt="For When" loading="lazy"><img class="swap-in" src="for_when_deck_of_images3.jpg" alt="" loading="lazy" aria-hidden="true"></div>
 <div class="work-cap"><span class="work-cap-title">For When</span><div class="work-cap-sub">Art Direction / Campaign · 2026</div></div>
 </div>
 <div class="work-card" data-id="peek" tabindex="0" role="button" aria-label="Open Peek">
-<div class="work-frame"><img src="peek_cover_billboard.jpg" alt="Peek" loading="lazy"></div>
+<div class="work-frame hover-swap"><img src="peek_cover_billboard.jpg" alt="Peek" loading="lazy"><video class="hover-play swap-in" src="peek_card_motion.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
 <div class="work-cap"><span class="work-cap-title">Peek</span><div class="work-cap-sub">Experiential Design · Visual Identity / Art Direction · 2026</div></div>
 </div>
 <div class="work-card" data-id="held-within" tabindex="0" role="button" aria-label="Open Held Within">
-<div class="work-frame"><video src="hw_motion_phones.mp4" poster="Billboard_Mockup_3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Held Within, animated preview"></video></div>
+<div class="work-frame hover-swap"><img src="hw_annual_edition_phone.jpg" alt="Held Within" loading="lazy"><video class="hover-play swap-in" src="hw_motion_phones.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
 <div class="work-cap"><span class="work-cap-title">Held Within</span><div class="work-cap-sub">Brand Concept · Identity / Campaign · 2025</div></div>
 </div>
 <div class="work-card" data-id="mars" tabindex="0" role="button" aria-label="Open Mars Integration Network">
@@ -728,15 +736,15 @@ body{cursor:auto;}
 <div class="work-cap"><span class="work-cap-title">Mars Integration Network</span><div class="work-cap-sub">Speculative Service Design / UX · 2026</div></div>
 </div>
 <div class="work-card" data-id="monty" tabindex="0" role="button" aria-label="Open The Monty Boutique Motel">
-<div class="work-frame"><img src="monty_hotel.jpg" alt="The Monty Boutique Motel" loading="lazy"></div>
+<div class="work-frame hover-swap"><img src="monty_hotel.jpg" alt="The Monty Boutique Motel" loading="lazy"><img class="swap-in" src="monty_new.jpg" alt="" loading="lazy" aria-hidden="true"></div>
 <div class="work-cap"><span class="work-cap-title">The Monty Boutique Motel</span><div class="work-cap-sub">Commercial Commission · Environmental Collage · 2025</div></div>
 </div>
 <div class="work-card" data-id="rosyd" tabindex="0" role="button" aria-label="Open ROSYD International">
-<div class="work-frame"><img src="rosyd_broch_cover.jpg" alt="ROSYD International" loading="lazy"></div>
+<div class="work-frame hover-swap"><img src="rosyd_broch_cover.jpg" alt="ROSYD International" loading="lazy"><img class="swap-in" src="magazine_spread_mockup.jpg" alt="" loading="lazy" aria-hidden="true"></div>
 <div class="work-cap"><span class="work-cap-title">ROSYD International</span><div class="work-cap-sub">Commercial · Publication / Retail · 2026</div></div>
 </div>
 <div class="work-card" data-id="daily-blooms" tabindex="0" role="button" aria-label="Open Daily Blooms × Bondi Boost">
-<div class="work-frame"><img src="db_stories_editorial.jpg" alt="Daily Blooms × Bondi Boost" loading="lazy"></div>
+<div class="work-frame hover-swap"><img src="db_stories_editorial.jpg" alt="Daily Blooms × Bondi Boost" loading="lazy"><video class="hover-play swap-in" src="db_phones_motion.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
 <div class="work-cap"><span class="work-cap-title">Daily Blooms × Bondi Boost</span><div class="work-cap-sub">Commercial Activation · Art Direction / Event · 2025</div></div>
 </div>
 </div>
@@ -751,22 +759,22 @@ body{cursor:auto;}
 </div>
 <div class="adj-peek" aria-hidden="true">
 <img src="table_thumb.jpg" alt="" loading="lazy">
-<img src="port_process.jpg" alt="" loading="lazy">
+<img src="port_grandad_card_sq.jpg" alt="" loading="lazy">
 <img src="photo01.jpg" alt="" loading="lazy">
 </div>
 </button>
 <div class="work-grid adj-grid" id="adjGrid">
 <div class="work-card" data-id="table" tabindex="0" role="button" aria-label="Open A Place at Every Table">
 <div class="work-frame"><img src="table_thumb.jpg" alt="A Place at Every Table" loading="lazy"></div>
-<div class="work-cap"><span class="work-cap-title">A Place at Every Table</span><div class="work-cap-sub">Personal · Relational Installation · 2022</div></div>
+<div class="work-cap"><span class="work-cap-title">A Place at Every Table</span><div class="work-cap-sub">Relational Installation · 2022</div></div>
 </div>
 <div class="work-card" data-id="grandparent" tabindex="0" role="button" aria-label="Open Grandparent Gaze">
-<div class="work-frame"><img src="port_process.jpg" alt="Grandparent Gaze" loading="lazy"></div>
-<div class="work-cap"><span class="work-cap-title">Grandparent Gaze</span><div class="work-cap-sub">Personal · Charcoal Illustration · 2022</div></div>
+<div class="work-frame fit-whole"><img src="port_grandad_final_2.jpg" alt="Grandparent Gaze" loading="lazy"></div>
+<div class="work-cap"><span class="work-cap-title">Grandparent Gaze</span><div class="work-cap-sub">Charcoal Illustration · 2022</div></div>
 </div>
 <div class="work-card" data-id="photography" tabindex="0" role="button" aria-label="Open Selected Photography">
 <div class="work-frame"><img src="photo01.jpg" alt="Selected Photography" loading="lazy"></div>
-<div class="work-cap"><span class="work-cap-title">Selected Photography</span><div class="work-cap-sub">Personal · Photography · 2026</div></div>
+<div class="work-cap"><span class="work-cap-title">Selected Photography</span><div class="work-cap-sub">Photography · 2026</div></div>
 </div>
 </div>
 </section>
@@ -913,7 +921,7 @@ if(!isTouch){
 const navEl=document.getElementById('nav');
 window.addEventListener('scroll',()=>navEl.classList.toggle('scrolled',window.scrollY>40),{passive:true});
 // Animated ethos line types out word by word
-const ethos='curiosity. culture. community.';
+const ethos='traversing worlds, at home in design';
 const ethosEl=document.getElementById('heroEthos');
 // Name: split into letters that drop in and settle one after another
 (function(){
@@ -938,25 +946,27 @@ t=setTimeout(()=>tag.classList.remove('show'),2200);
 },()=>{window.location.href=em.href;});
 });
 })();
-const words=ethos.split('');
-words.forEach((ch,i)=>{
-const s=document.createElement('span');
-s.textContent=ch===' '?'\u00a0':ch; // keep spaces: an inline-block holding a plain space collapses to nothing
-s.style.opacity='0';
-s.style.transform='translateY(10px)';
-s.style.display='inline-block';
-s.style.transition=`opacity .3s ${800+i*25}ms, transform .3s ${800+i*25}ms`;
-ethosEl.appendChild(s);
-setTimeout(()=>{s.style.opacity='1';s.style.transform='translateY(0)';},800+i*25);
+let ci=0;
+ethos.split(' ').forEach((word,wi)=>{
+if(wi)ethosEl.appendChild(document.createTextNode(' ')); // real space between words, so the line can wrap
+const w=document.createElement('span');w.style.whiteSpace='nowrap';w.style.display='inline-block';
+word.split('').forEach(ch=>{
+const s=document.createElement('span');const d=800+(ci++)*25;
+s.textContent=ch;s.style.opacity='0';s.style.transform='translateY(10px)';s.style.display='inline-block';
+s.style.transition=`opacity .3s ${d}ms, transform .3s ${d}ms`;
+w.appendChild(s);setTimeout(()=>{s.style.opacity='1';s.style.transform='translateY(0)';},d);
 });
+ethosEl.appendChild(w);ci++;
+});
+ethosEl.setAttribute('aria-label',ethos);
 // Scroll reveal
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}}),{threshold:.07});
 document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>ro.observe(el));
 // Rotating thoughts
 const thoughts=[
 "restacking substack articles I wish I'd written",
-"obsessed with: creating a photo album for every year of my adult life",
-"into: junk journalling again! give me scissors, glue, and lots of scraps",
+"creating a photo album for every year of my adult life",
+"junk journalling again! give me scissors, glue, and lots of scraps",
 "making peace with 'coffee chats' when I don't even drink coffee",
 "my favourite phrase: 'worrying is such a terrible use of your imagination'",
 "down a neuroscience spiral, researching memory reconsolidation",
@@ -986,15 +996,15 @@ setTimeout(nextThought,4200);
 // Brief/Scope, Insight, Approach, Outcome/Recognition, kept in original voice) ──
 const pdata=[
 {id:"held-within",num:"01",lbl:"Brand Strategy & Identity Concept",title:"Held Within",sub:"2025 brand strategy / identity / storytelling",meta:"Brand Concept · Identity / Campaign · 2025",body:"<div class=\"m-sec\"><strong>Brief</strong><ul><li>Responding to an \u201corigin brand\u201d brief</li><li>A hybrid print-digital platform centred on belonging, memory and in-between cultural experiences</li></ul></div><div class=\"m-sec\"><strong>Insight</strong><ul><li>The space I wish had existed for me: a publication for in-betweeners to keep and share stories that spiral and evolve</li><li>Informed by research into diasporic identity, honouring plural identities and a perspective rarely seen</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Identity approached as a narrative system</li><li>Campaign across print, digital, spatial, editorial and tactile touchpoints</li><li>Explores how branding can create recognition, intimacy and community for underrepresented perspectives</li></ul></div>",note:"",introMedia:"hw_motion_phones.mp4",imgs:["hw_website_laptop.jpg","hw_instagram_grid_v2.jpg","hw_edm_phones.jpg","Billboard_Mockup_3.jpg","poster_FINAL_mockup.jpg","Magazine_mockup_open.jpg","Billboard_Mockup2_final.jpg","hw_annual_edition_phone.jpg","hw_business_card.jpg","hw_posters.jpg","hw_activation.jpg","hw_cards_front.jpg","Stationary_Mockup_2.jpg","hw_deck_moodboard.jpg","hw_deck_colour.jpg","hw_deck_typeface.jpg","hw_deck_logo.jpg"]},
-{id:"rosyd",num:"02",lbl:"Information Design",title:"ROSYD International",sub:"2026 publication / campaign / retail branding",meta:"Commercial · Publication / Retail · 2026",body:"<div class=\"m-sec\"><strong>Brief</strong><ul><li>Commercial print and digital collateral for ROSYD International\u2019s Sydney duty-free stores</li><li>Multilingual brochures, retail photography and publication ads for affiliated airlines including China Airlines</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Adaptable layouts and typography systems, cohesive across print, digital, languages and audiences</li><li>Photography and post-production alongside the design</li><li>Working within established commercial brand constraints</li></ul></div><div class=\"m-sec\"><strong>Outcome</strong><ul><li>Brochure and publication designs used by China Airlines and featured in their in-flight magazine</li></ul></div>",note:"All in-store photography shown was shot by me on-site at ROSYD\u2019s Sydney stores as part of this commercial project, and used across their brochures and publications. Visit the store at <a href=\"https://rosyd.com.au/\" target=\"_blank\" rel=\"noopener\">rosyd.com.au</a>.",imgs:["rosyd_broch_cover.jpg","rosyd_broch_eng.jpg","rosyd_broch_langs.jpg","rosyd_broch_jp.jpg","magazine_spread_mockup.jpg","rosyd_store1.jpg","rosyd_store2.jpg","rosyd_store3.jpg"]},
+{id:"rosyd",num:"02",lbl:"Information Design",title:"ROSYD International",sub:"2026 publication / campaign / retail branding",meta:"Commercial · Publication / Retail · 2026",body:"<div class=\"m-sec\"><strong>Brief</strong><ul><li>Commercial print and digital collateral for ROSYD International\u2019s Sydney duty-free stores</li><li>Multilingual brochures, retail photography and publication ads for affiliated airlines including China Airlines</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Adaptable layouts and typography systems, cohesive across print, digital, languages and audiences</li><li>Photography and post-production alongside the design</li><li>Working within established commercial brand constraints</li></ul></div><div class=\"m-sec\"><strong>Outcome</strong><ul><li>Brochure and publication designs used by China Airlines and featured in their in-flight magazine</li></ul></div>",note:"All in-store photography shown was shot by me on-site at ROSYD\u2019s Sydney stores as part of this commercial project, and used across their brochures and publications. Visit the store at <a href=\"https://rosyd.com.au/\" target=\"_blank\" rel=\"noopener\">rosyd.com.au</a>.",imgs:["rosyd_broch_cover.jpg", "magazine_spread_mockup.jpg", "rosyd_broch_eng.jpg", "rosyd_broch_langs.jpg", "rosyd_broch_jp.jpg", "rosyd_store1.jpg", "rosyd_store2.jpg", "rosyd_store3.jpg"]},
 {id:"daily-blooms",num:"03",lbl:"Brand Activation Collateral",title:"Daily Blooms × Bondi Boost",sub:"2025 brand activation / curation / experiential",meta:"Commercial Activation · Art Direction / Event · 2025",body:"<div class=\"m-sec\"><strong>Brief</strong><ul><li>An exclusive collaboration event: the PR launch for Daily Blooms \u00d7 Bondi Boost at That Paper Joint</li><li>Curated collage kits that turned branded materials into something tactile and participatory</li></ul></div><div class=\"m-sec\"><strong>Insight</strong><ul><li>Looked past surface-level visual cues to the ideas underneath both brands: leisure, femininity, wellness, nostalgia and handmade intimacy</li><li>These shaped the visual direction and material selection</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Curated the collage materials and visual direction for the live activation, where influencers could make, play and share their creations</li><li>Extended it into a speculative digital campaign concept of my own, for social content and promotional touchpoints</li><li>Two deliberately different directions: one aligned with Daily Blooms\u2019 current branding, one more editorial, bridging to Bondi Boost\u2019s identity</li></ul></div>",note:"",imgs:["db_wide.jpg","db_phones_editorial.jpg","db_stories_editorial.jpg","db_phones_motion.mp4","db_new_02.jpg","db_closeup_new.jpg","db_phones_pink.jpg","db_stories_pink.jpg"]},
 {id:"monty",num:"04",lbl:"Art Direction for Interiors",title:"The Monty Boutique Motel",sub:"2025 collage / spatial storytelling / art direction",meta:"Commercial Commission · Environmental Collage · 2025",body:"<div class=\"m-sec\"><strong>Scope</strong><ul><li>Assisted That Paper Joint on a commercial commission for The Monty Boutique Motel</li><li>Bespoke collage artworks made specially for the motel\u2019s guest rooms, on travel, nostalgia, landscape and road-trip culture tied to its Great Ocean Road location</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Researched the motel\u2019s visual identity and translated it into layered physical and digital collages</li><li>Material sourcing, composition, scanning and digital refinement</li></ul></div><div class=\"m-sec\"><strong>Outcome</strong><ul><li>Artworks that extend the motel\u2019s atmosphere beyond branding into the spatial experience</li><li>Strengthened my interest in environmental storytelling</li></ul></div>",note:"The first and last images show the collages in place at The Monty and are not my own photographs. First image via <a href=\"https://www.themontymotel.com.au/\" target=\"_blank\" rel=\"noopener\">The Monty Motel</a>, last image via <a href=\"https://www.australiandesignreview.com/projects/the-monty-by-cera-stribley-joins-the-motel-renaissance/\" target=\"_blank\" rel=\"noopener\">Australian Design Review</a>.",imgs:["monty_hotel.jpg","monty_new.jpg","monty_collage2_new.jpg","monty_collage_grid.jpg","monty_room_adr.jpg"]},
-{id:"table",num:"05",lbl:"Installation Art",title:"A Place at Every Table",sub:"2022 installation / relational / multisensory",meta:"Personal · Relational Installation · 2022",body:"<div class=\"m-sec\"><strong>Scope</strong><ul><li>What does my family dinner table remember?</li><li>A relational installation exploring immigration, assimilation and cultural memory through food, fabric, conversation and participation</li><li>Brings together the countries, cuisines, recipes and stories that shaped my upbringing</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Interviews, handwritten recipes, printmaking, textiles and culturally specific ingredients</li><li>Turned the table into both an archive and a living performance space</li><li>My family ate directly from the installation, their spills and stains changing its surface</li></ul></div><div class=\"m-sec\"><strong>Outcome</strong><ul><li>An evolving, colourful mess: a metaphor for how identities and traditions are inherited and adapted by the people gathered around them</li></ul></div>",note:"",wide:["table_overview.jpg"],imgs:["table_thumb.jpg","table_new1.jpg","table_new2.jpg","table_detail3.jpg","table_overview.jpg","table_detail1.jpg","table_detail2.jpg"]},
+{id:"table",num:"05",lbl:"Installation Art",title:"A Place at Every Table",sub:"2022 installation / relational / multisensory",meta:"Relational Installation · 2022",body:"<div class=\"m-sec\"><strong>Scope</strong><ul><li>What does my family dinner table remember?</li><li>A relational installation exploring immigration, assimilation and cultural memory through food, fabric, conversation and participation</li><li>Brings together the countries, cuisines, recipes and stories that shaped my upbringing</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Interviews, handwritten recipes, printmaking, textiles and culturally specific ingredients</li><li>Turned the table into both an archive and a living performance space</li><li>My family ate directly from the installation, their spills and stains changing its surface</li></ul></div><div class=\"m-sec\"><strong>Outcome</strong><ul><li>An evolving, colourful mess: a metaphor for how identities and traditions are inherited and adapted by the people gathered around them</li></ul></div>",note:"",wide:["table_overview.jpg"],imgs:["table_thumb.jpg","table_new1.jpg","table_new2.jpg","table_detail3.jpg","table_overview.jpg","table_detail1.jpg","table_detail2.jpg"]},
 {id:"mars",together:["mars_entry.jpg"],num:"06",lbl:"Speculative Service Design / UX Strategy / Civic Systems Design",title:"Mars Integration Network",sub:"2026 speculative service design / UX strategy / civic systems design",meta:"Speculative Service Design / UX · 2026",body:"<div class=\"m-sec\"><strong>Brief</strong><ul><li>What happens when institutions stop translating lived experience into administrative value?</li><li>Reimagines a six-step permanent residency assessment through two parallel systems of value</li><li>The Mars guidelines are speculative: a framework to design a new structure against, through a more relational, human-focused and qualitative procedure</li></ul></div><div class=\"m-sec\"><strong>Insight</strong><ul><li>On Earth: assessed through economic productivity and institutional classification</li><li>On Mars: measured through adaptability, collective survival and community resilience</li><li>Asks how much our ideas of worth, belonging and citizenship are shaped by where we live</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Developed the service concept from strategy through to experience</li><li>Service journeys, blueprints, civic artefacts, environmental storyboards and UI systems</li><li>Used prompt engineering in Figma to rapidly prototype interface concepts</li></ul></div>",note:"Project part of RMIT University, Experimental Experience Design Studio, a 12-week speculative design course exploring alternative models of permanent residency assessment (Mars-Local). Awarded High Distinction (90/100) in the studio.<br><br>To view the full Mars Integration Network walkthrough, <a href=\"https://www.emaze.com/@ALFQQQOWR/nupur---mars-walkthrough\" target=\"_blank\" rel=\"noopener\">click here</a>.",video:"yy5yBdiDGQM",videoOrientation:"landscape",imgs:["mars_thumbnail.jpg","mars_classification.jpg","mars_entry.jpg","mars_submission_final.jpg","mars_earth_screens.jpg","mars_kiosk.jpg","mars_submission_mockup.jpg","mars_outcome.jpg","mars_support_mockup2.jpg","mars_artefact_01.jpg","mars_artefact_02.jpg"]},
-{id:"unnoticed",num:"08",lbl:"part of international common design studio, 2026",title:"The Unnoticed Patterns",sub:"Common Design Studio · collaborative moving image · 2026",meta:"International Collaboration · Moving Image / Editorial · 2026",body:"<div class=\"m-sec\"><strong>Scope</strong><ul><li>What does a place remember that we don\u2019t?</li><li>Developed through Common Design Studio, an international collaborative project using design as a means of action towards positive, sustainable futures</li><li>One design team across Australia, Vietnam, India and Spain</li><li>Explored home through architecture, materials, sounds and everyday encounters, building a shared visual language</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Contributed to concept development, visual research, copywriting and narrative direction</li><li>Helped shape the project\u2019s central question and storytelling</li><li>Independently designed an editorial publication documenting the process, exhibition design and outcomes</li></ul></div><div class=\"m-sec\"><strong>Recognition</strong><ul><li>Selected, awarded and screened at the opening of Urban Digital Canvas Shanghai 2026</li><li>Presented by the ACM SIGGRAPH Digital Arts Community, Chewing Theory and the City of Shanghai, as part of the Shanghai International Light Festival</li></ul></div>",note:"Selected, awarded and screened at the opening of <a href=\"https://dac.siggraph.org/exhibition/2026-urban-digital-canvas-shanghai/\" target=\"_blank\" rel=\"noopener\">Urban Digital Canvas Shanghai 2026</a> (see image 3). Exhibition photograph from Urban Digital Canvas Shanghai. View the official Common Design Studio page for this project <a href=\"https://www.commondesignstudio.net/recipes-for-action/categories/home\" target=\"_blank\" rel=\"noopener\">here</a>.",video:"WOKBqxgsKFU",videoOrientation:"landscape",videoNote:"group work, our team's video, \"The Unnoticed Patterns\"",imgs:["unnoticed_poster_full.jpg","unnoticed_poster_mockup.jpg","unnoticed_shanghai_screen.jpg","unnoticed_mag02.jpg","unnoticed_mag01.jpg","unnoticed_mag03.jpg","unnoticed_mag04.jpg","unnoticed_mag05.jpg","unnoticed_mag06.jpg","unnoticed_magazine_motion.mp4"]},
+{id:"unnoticed",num:"08",lbl:"part of international common design studio, 2026",title:"The Unnoticed Patterns",sub:"Common Design Studio · collaborative moving image · 2026",meta:"International Collaboration · Moving Image / Editorial · 2026",body:"<div class=\"m-sec\"><strong>Scope</strong><ul><li>What does a place remember that we don\u2019t?</li><li>Developed through Common Design Studio, an international collaborative project using design as a means of action towards positive, sustainable futures</li><li>One design team across Australia, Vietnam, India and Spain</li><li>Explored home through architecture, materials, sounds and everyday encounters, building a shared visual language</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Contributed to concept development, visual research, copywriting and narrative direction</li><li>Helped shape the project\u2019s central question and storytelling</li><li>Independently designed an editorial publication documenting the process, exhibition design and outcomes</li></ul></div><div class=\"m-sec\"><strong>Recognition</strong><ul><li>Selected, awarded and screened at the opening of Urban Digital Canvas Shanghai 2026</li><li>Presented by the ACM SIGGRAPH Digital Arts Community, Chewing Theory and the City of Shanghai, as part of the Shanghai International Light Festival</li></ul></div>",note:"Selected, awarded and screened at the opening of <a href=\"https://dac.siggraph.org/exhibition/2026-urban-digital-canvas-shanghai/\" target=\"_blank\" rel=\"noopener\">Urban Digital Canvas Shanghai 2026</a> (see image 3). Exhibition photograph from Urban Digital Canvas Shanghai. View the official Common Design Studio page for this project <a href=\"https://www.commondesignstudio.net/recipes-for-action/categories/home\" target=\"_blank\" rel=\"noopener\">here</a>.",video:"WOKBqxgsKFU",videoOrientation:"landscape",videoNote:"group work, our team's video, \"The Unnoticed Patterns\"",imgs:["unnoticed_poster_full.jpg", "unnoticed_shanghai_night.jpg", "unnoticed_poster_mockup.jpg", "unnoticed_shanghai_screen.jpg", "unnoticed_shanghai_corner.jpg", "unnoticed_mag02.jpg", "unnoticed_magazine_motion.mp4", "unnoticed_mag01.jpg", "unnoticed_mag03.jpg", "unnoticed_mag04.jpg", "unnoticed_mag05.jpg", "unnoticed_mag06.jpg"]},
 {id:"for-when",num:"09",lbl:"Art Direction, Branding, Campaign Thinking",title:"For When",sub:"2026 art direction / branding / campaign thinking",meta:"Art Direction / Campaign · 2026",body:"<div class=\"m-sec\"><strong>Brief / Scope</strong><ul><li>A fictional city-discovery brand, developed as an advertising campaign</li><li>Self-set brief: challenge how people discover cities</li><li>Instead of lists, ratings, \u201chidden gems\u201d and \u201cbest of\u201d searches, a guide for the oddly specific occasions</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Deadpan situational copy, my own observational photography and illustrative elements</li><li>Organised around situations rather than destinations</li><li>Extends across OOH, social, route brochures and film, with Google Maps turning each \u201cwhen\u201d into somewhere to go</li></ul></div><div class=\"m-sec\"><strong>Insight</strong><ul><li>Grew from oddly specific situations: wanting to be alone without staying home, meeting someone for the first time, wanting to dance and sing safely with strangers</li><li>Algorithms generate places before understanding why we want to go there</li><li>For When gives these \u201cunsearchable thoughts\u201d a vocabulary: a guide built around how you feel and what you need</li></ul></div>",note:"",video:"YjI7LBCZjRI",videoBefore:"for_when_deck_of_images17.jpg",introMedia:"for_when_deck_of_images19.jpg",imgs:["for_when_deck_of_images20.jpg","for_when_deck_of_images3.jpg","for_when_deck_of_images5.jpg","for_when_deck_of_images12.jpg","for_when_deck_of_images11.jpg","for_when_deck_of_images4.jpg","for_when_deck_of_images6.jpg","for_when_deck_of_images9.jpg","for_when_deck_of_images7.jpg","for_when_deck_of_images8.jpg","for_when_deck_of_images10.jpg","for_when_deck_of_images13.jpg","for_when_deck_of_images15.jpg","for_when_deck_of_images16.jpg","for_when_deck_of_images17.jpg","for_when_deck_of_images18.jpg","for_when_deck_of_images.jpg","for_when_deck_of_images2.jpg","for_when_lockup_motion.mp4"]},
-{id:"grandparent",num:"10",lbl:"Observational Illustration / Portraiture",title:"Grandparent Gaze",sub:"2022 observational illustration / portraiture",meta:"Personal · Charcoal Illustration · 2022",body:"<div class=\"m-sec\"><strong>Brief / Scope</strong><ul><li>Began with photographs of my grandpa and great grandmother, capturing an emotion only I could decode</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Charcoal, focused on atmosphere, intimacy and emotional presence over realism</li></ul></div><div class=\"m-sec\"><strong>Insight</strong><ul><li>A way of looking more closely at people, emotion and nuance</li><li>Texture, contrast and human expression still shape my design practice today</li></ul></div>",note:"",imgs:["port_grandmother.jpg","port_grandad.jpg","port_grandad_process.jpg","port_process.jpg","port_final.jpg"]},
-{id:"photography",layout:"pairs",num:"11",lbl:"Photography / Visual Storytelling",title:"Selected Photography",sub:"2026 photography / visual storytelling",meta:"Personal · Photography · 2026",body:"<div class=\"m-sec\"><strong>Brief / Scope</strong><ul><li>Photographs taken and edited over several years, around the details, people and places that catch my attention</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Playing with symmetry, asymmetry and lines that guide the eye somewhere unexpected</li></ul></div><div class=\"m-sec\"><strong>Insight</strong><ul><li>Reflects how I naturally observe the world</li><li>Continues to inform how I research, find visual stories and approach creative direction</li></ul></div>",note:"",imgs:["photo01.jpg","photo02.jpg","photo03.jpg","photo05.jpg","photo06.jpg","photo07.jpg","photo08.jpg","photo09.jpg","photo10.jpg","photo11.jpg","photo12.jpg"]},
+{id:"grandparent",num:"10",lbl:"Observational Illustration / Portraiture",title:"Grandparent Gaze",sub:"2022 observational illustration / portraiture",meta:"Charcoal Illustration · 2022",body:"<div class=\"m-sec\"><strong>Brief / Scope</strong><ul><li>Began with photographs of my maternal grandad, great grandmother, and late paternal grandad, capturing emotions I feel at times only I could decode</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Charcoal, focused on atmosphere, intimacy and emotional presence over realism</li></ul></div><div class=\"m-sec\"><strong>Insight</strong><ul><li>A way of looking more closely at people, emotion and nuance</li><li>Texture, contrast and human expression still shape my design practice today</li></ul></div>",note:"",imgs:["port_grandad_final_2.jpg", "port_grandad_process_grid.jpg", "port_grandmother.jpg", "port_grandad.jpg", "port_grandad_process.jpg", "port_process.jpg", "port_final.jpg"]},
+{id:"photography",layout:"pairs",num:"11",lbl:"Photography / Visual Storytelling",title:"Selected Photography",sub:"2026 photography / visual storytelling",meta:"Photography · 2026",body:"<div class=\"m-sec\"><strong>Brief / Scope</strong><ul><li>Photographs taken and edited over several years, around the details, people and places that catch my attention</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Playing with symmetry, asymmetry and lines that guide the eye somewhere unexpected</li></ul></div><div class=\"m-sec\"><strong>Insight</strong><ul><li>Reflects how I naturally observe the world</li><li>Continues to inform how I research, find visual stories and approach creative direction</li></ul></div>",note:"",imgs:["photo01.jpg","photo02.jpg","photo03.jpg","photo05.jpg","photo06.jpg","photo07.jpg","photo08.jpg","photo09.jpg","photo10.jpg","photo11.jpg","photo12.jpg"]},
 {id:"peek",together:["peek_booth_inside.jpg"],num:"12",lbl:"Experiential Design",title:"Peek",sub:"2026 experiential design / visual identity / art direction",meta:"Experiential Design · Visual Identity / Art Direction · 2026",body:"<div class=\"m-sec\"><strong>Scope</strong><ul><li>A concept-led experience design project at Queen Victoria Market</li><li>Explores how our interpretations of everyday interactions shape the way we see shared spaces</li><li>A participatory installation inviting visitors to look closer, record their perspectives and encounter those of others</li></ul></div><div class=\"m-sec\"><strong>Approach</strong><ul><li>Developed the creative concept and translated it into a cohesive spatial and visual experience</li><li>Architectural framing and an evolving response wall make the idea tangible</li><li>Visual identity, typographic system, colour palette and environmental applications extend the concept across the installation and its touchpoints</li></ul></div><div class=\"m-sec\"><strong>Insight</strong><ul><li>Driving question: whether knowing our perspective may be seen by others changes what we notice, how we interpret it or what we choose to share</li><li>We each see the world through our own experiences, often mistaking our perspective for the whole picture</li><li>PEEK explores what happens when these individual readings become visible</li></ul></div>",note:"",imgs:["peek_wall_instructions.jpg", "peek_booth_front_motion_crop.mp4", "peek_posters_wall.jpg", "peek_identity_v2.jpg", "peek_instagram_story.jpg", "peek_typography_motion.mp4", "peek_bus_stop.jpg", "peek_signage_street.jpg", "peek_signage_detail.jpg", "peek_billboard_digital.jpg", "peek_storyboard.jpg", "peek_typography.jpg", "peek_diagrams.jpg", "peek_wall_blank.jpg", "peek_wall_motion.mp4", "peek_wall_responses.jpg", "peek_booth_inside.jpg", "peek_booth_runner_motion.mp4"]},
 ];
 
@@ -1025,6 +1035,27 @@ if(!ap)return;
 const flip=()=>{const f=ap.classList.toggle('flipped');ap.setAttribute('aria-pressed',f);hint.textContent=f?'click to flip back':'click to flip';};
 ap.addEventListener('click',flip);
 ap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
+})();
+
+// Hover-to-play covers: still at rest, plays while the pointer is over the card.
+// On touch screens (no hover) it plays while the card is on screen instead.
+(function(){
+const vids=document.querySelectorAll('video.hover-play');
+const canHover=window.matchMedia('(hover:hover)').matches;
+const calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+vids.forEach(v=>{
+const card=v.closest('.work-card');
+const play=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+if(calm)return;
+if(canHover){
+card.addEventListener('mouseenter',play);
+card.addEventListener('focus',play);
+card.addEventListener('mouseleave',()=>{v.pause();v.currentTime=0;});
+card.addEventListener('blur',()=>{v.pause();v.currentTime=0;});
+}else if('IntersectionObserver' in window){
+new IntersectionObserver(es=>es.forEach(e=>{const f=v.parentElement;if(e.isIntersecting){f.classList.add('playing');play();}else{f.classList.remove('playing');v.pause();}}),{threshold:.5}).observe(v);
+}
+});
 })();
 
 function toggleAdjacent(){
