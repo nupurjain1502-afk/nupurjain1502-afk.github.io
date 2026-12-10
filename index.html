@@ -738,7 +738,7 @@ try{if(!sessionStorage.getItem('introSeen')&&!(window.matchMedia&&matchMedia('(p
 <div class="work-cap"><span class="work-cap-title">Held Within</span><div class="work-cap-sub">Brand Concept · Identity / Campaign · 2025</div></div>
 </div>
 <div class="work-card" data-id="mars" tabindex="0" role="button" aria-label="Open Mars Integration Network">
-<div class="work-frame"><img src="mars_submission_final.jpg" alt="Mars Integration Network" loading="lazy"></div>
+<div class="work-frame hover-swap"><img src="mars_submission_final.jpg" alt="Mars Integration Network" loading="lazy"><video class="hover-play swap-in" src="mars_card_motion.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
 <div class="work-cap"><span class="work-cap-title">Mars Integration Network</span><div class="work-cap-sub">Speculative Service Design / UX · 2026</div></div>
 </div>
 <div class="work-card" data-id="monty" tabindex="0" role="button" aria-label="Open The Monty Boutique Motel">
@@ -1421,7 +1421,7 @@ function playTransition(id,openFn){
  const open=()=>{if(opened)return;opened=true;openFn();};
  const peel=()=>{if(peeling)return;peeling=true;open();wrap.classList.remove('live');
   sheet.style.transition='none';
-  const rect=[[0,0],[W,0],[W,H],[0,H]],D=520,t0=performance.now();
+  const rect=[[0,0],[W,0],[W,H],[0,H]],D=950,t0=performance.now();
   (function frame(now){
    const t=Math.min(1,(now-t0)/D),c=(W+H)*(1-ease(t));
    sheet.style.clipPath=poly(clipHalf(rect,c,true));
@@ -1432,8 +1432,8 @@ function playTransition(id,openFn){
  };
  setTimeout(()=>wrap.classList.add('live'),200);
  wrap.addEventListener('click',peel);
- setTimeout(open,380);      // project page builds underneath while the card is showing
- setTimeout(peel,720);
+ setTimeout(open,450);      // project page builds underneath while the card is showing
+ setTimeout(peel,900);
 }
 
 const orig=window.openModal;
